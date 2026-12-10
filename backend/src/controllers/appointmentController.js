@@ -140,4 +140,63 @@ const bookAppointment = async (req, res) => {
     }
 };
 
-module.exports = { bookAppointment };
+const getStudentAppointments = async (req, res) => {
+    try {
+        const student_id = Number(req.params.student_id);
+
+        if (!Number.isSafeInteger(student_id) || student_id <= 0) {
+            return res.status(400).json({
+                message: 'Invalid student ID'
+            });
+        }
+
+        const [rows] = await pool.query(
+            `SELECT
+                ap.appointment_id,
+                ap.student_id,
+                ap.staff_id,
+                ap.slot_id,
+                ap.appointment_reason,
+                ap.additional_notes,
+                ap.status,
+                DATE_FORMAT(a.slot_date, '%Y-%m-%d') AS slot_date,
+                a.start_time,
+                a.end_time,
+                u.first_name AS staff_first_name,
+                u.last_name AS staff_last_name,
+                sp.job_title,
+                sp.office_location,
+                d.department_name
+            FROM appointments ap
+            INNER JOIN availability_slots a
+                ON ap.slot_id = a.slot_id
+            INNER JOIN staff_profiles sp
+                ON ap.staff_id = sp.staff_id
+            INNER JOIN users u
+                ON sp.user_id = u.user_id
+            INNER JOIN departments d
+                ON sp.department_id = d.department_id
+            WHERE ap.student_id = ?
+            ORDER BY a.slot_date DESC, a.start_time DESC`,
+            [student_id]
+        );
+
+        res.status(200).json({
+            status: 'success',
+            count: rows.length,
+            data: rows
+        });
+
+    } catch (error) {
+        console.error('Appointments error:', error.message);
+
+        res.status(500).json({
+            message: 'Failed to retrieve appointments'
+        });
+    }
+};
+
+module.exports = {
+    bookAppointment,
+    getStudentAppointments
+};
