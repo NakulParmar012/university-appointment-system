@@ -2,9 +2,11 @@ const express = require('express');
 const router = express.Router();
 
 const {
-    registerStudent
+    registerStudent,
+    loginUser
 } = require('../controllers/authController');
 
 router.post('/register', registerStudent);
+router.post('/login', loginUser);
 
 module.exports = router;

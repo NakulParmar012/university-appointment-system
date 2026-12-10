@@ -82,4 +82,68 @@ const registerStudent = async (req, res) => {
     }
 };
 
-module.exports = { registerStudent };
+const loginUser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (typeof email !== 'string' || 
+            typeof password !== 'string' ||
+            !email.trim() || !password ||
+            Buffer.byteLength(password) > 72) {
+            return res.status(400).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        const [users] = await pool.query(
+            'SELECT user_id, first_name, last_name, email, password_hash, role, is_active FROM users WHERE email = ?',
+             [email.trim().toLowerCase()]
+     );
+
+        if (users.length === 0) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        const user = users[0];
+
+        if (user.is_active !== 1) {
+            return res.status(401).json({
+            message: 'Invalid email or password'
+            });
+        }
+
+        const validPassword = await bcrypt.compare(
+            password, user.password_hash
+        );
+
+        if (!validPassword) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        res.status(200).json({
+            status: 'success',
+            message: 'Login successful',
+            user: {
+                user_id: user.user_id,
+                first_name: user.first_name,
+                last_name: user.last_name,
+                email: user.email,
+                role: user.role
+            }
+        });
+        
+    } catch (error) {
+        console.error('Login error:', error.message);
+
+        res.status(500).json({
+            status: 'error',
+            message: 'Login failed'
+        });
+    }
+};
+
+module.exports = { registerStudent, loginUser };
