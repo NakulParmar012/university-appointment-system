@@ -7,6 +7,7 @@ const staffRoutes = require('./routes/staffRoutes');
 const authRoutes = require('./routes/authRoutes');
 const availabilityRoutes = require('./routes/availabilityRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
+const staffAppointmentRoutes = require('./routes/staffAppointmentRoutes');
 
 
 const app = express();
@@ -17,6 +18,7 @@ app.use('/api/staff', staffRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/availability', availabilityRoutes);
 app.use('/api/appointments', appointmentRoutes);
+app.use('/api/staff-appointments', staffAppointmentRoutes);
 app.get('/', (req, res) => {
     res.send('University Appointment Booking System API is running!');
 });
