@@ -3,11 +3,13 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
+const staffRoutes = require('./routes/staffRoutes');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/staff', staffRoutes);
 
 app.get('/', (req, res) => {
     res.send('University Appointment Booking System API is running!');
