@@ -196,7 +196,57 @@ const getStudentAppointments = async (req, res) => {
     }
 };
 
+const cancelAppointment = async (req, res) => {
+    try {
+        const appointment_id = Number(req.params.id);
+        const { student_id } = req.body;
+
+        // Validate IDs
+        if (!Number.isSafeInteger(appointment_id) ||
+            appointment_id <= 0 ||
+            !Number.isSafeInteger(student_id) ||
+            student_id <= 0) {
+            return res.status(400).json({
+                message: 'Invalid appointment or student ID'
+            });
+        }
+
+        // Cancel the appointment
+        const [result] = await pool.query(
+            `UPDATE appointments ap
+             JOIN availability_slots a
+                 ON ap.slot_id = a.slot_id
+             SET ap.status = 'cancelled'
+             WHERE ap.appointment_id = ?
+             AND ap.student_id = ?
+             AND ap.status IN ('pending', 'confirmed')
+             AND TIMESTAMP(a.slot_date, a.start_time) > NOW()`,
+            [appointment_id, student_id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(409).json({
+                message: 'Appointment cannot be cancelled'
+            });
+        }
+
+        res.status(200).json({
+            status: 'success',
+            message: 'Appointment cancelled successfully',
+            appointment_id: appointment_id
+        });
+
+    } catch (error) {
+        console.error('Cancellation error:', error.message);
+
+        res.status(500).json({
+            message: 'Failed to cancel appointment'
+        });
+    }
+};
+
 module.exports = {
     bookAppointment,
-    getStudentAppointments
+    getStudentAppointments,
+    cancelAppointment
 };
