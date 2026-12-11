@@ -530,3 +530,101 @@ a:focus-visible {
         font-size: 25px;
     }
 }
+
+/* Appointment Booking Page */
+
+.booking-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.booking-heading {
+    margin-bottom: 30px;
+}
+
+.booking-heading h1 {
+    color: #142944;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.booking-heading p {
+    color: #64748b;
+}
+
+.booking-form {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.booking-form .form-group {
+    margin-bottom: 24px;
+}
+
+.booking-form label {
+    display: block;
+    font-weight: 600;
+    color: #142944;
+    margin-bottom: 10px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.booking-form textarea {
+    resize: vertical;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.booking-button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.booking-button:hover {
+    background: #1d4ed8;
+}
+
+#bookingMessage {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .booking-container {
+        margin: 25px auto;
+    }
+
+    .booking-form {
+        padding: 22px;
+    }
+
+    .booking-heading h1 {
+        font-size: 26px;
+    }
+}
