@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Dashboard | UniAppointment</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="staff-page">
+
+    <header class="staff-header">
+        <h2>UniAppointment</h2>
+
+        <button id="logoutBtn" class="staff-logout">
+            Logout
+        </button>
+    </header>
+
+    <main class="staff-container">
+
+        <section class="staff-welcome">
+            <h1>Welcome, <span id="staffName">Staff</span></h1>
+            <p>View and manage your student appointments.</p>
+        </section>
+
+        <section class="staff-statistics">
+
+            <div class="staff-stat-card">
+                <p>Total Appointments</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="staff-stat-card">
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="staff-stat-card">
+                <p>Confirmed</p>
+                <h2 id="confirmedCount">0</h2>
+            </div>
+
+            <div class="staff-stat-card">
+                <p>Completed</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="staff-appointments">
+
+            <div class="staff-section-heading">
+                <h2>Student Appointments</h2>
+
+                <select id="statusFilter">
+                    <option value="all">All Appointments</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="no_show">No Show</option>
+                </select>
+            </div>
+
+            <p id="staffMessage" role="status"></p>
+
+            <div id="appointmentList">
+                <p>Loading appointments...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/staff.js"></script>
+
+</body>
+</html>

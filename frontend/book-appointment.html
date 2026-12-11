@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniAppointment | Book Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="student-dashboard.html" class="logo">
+            UniAppointment
+        </a>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="book-appointment.html">Book Appointment</a>
+            <a href="my-appointments.html">My Appointments</a>
+        </nav>
+    </header>
+
+    <main class="booking-container">
+
+        <div class="booking-heading">
+            <h1>Book an Appointment</h1>
+            <p>Choose a staff member and an available time slot.</p>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+
+            <div class="form-group">
+                <label for="staff">Select Staff Member</label>
+                <select id="staff" required>
+                    <option value="">Choose a staff member</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="slot">Available Time Slot</label>
+                <select id="slot" required disabled>
+                    <option value="">Select a staff member first</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Appointment Reason</label>
+                <input type="text" id="reason"
+                    placeholder="Enter your reason for booking"
+                    maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes (Optional)</label>
+                <textarea id="notes" rows="5"
+                    placeholder="Enter additional information"></textarea>
+            </div>
+
+            <p id="bookingMessage" role="status"></p>
+
+            <button type="submit" class="booking-button">
+                Confirm Appointment
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="js/api.js"></script>
+<script src="js/booking.js"></script>
+
+</body>
+</html>
