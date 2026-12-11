@@ -628,3 +628,118 @@ a:focus-visible {
         font-size: 26px;
     }
 }
+
+/* My Appointments Page */
+
+.appointments-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.appointments-heading {
+    margin-bottom: 30px;
+}
+
+.appointments-heading h1 {
+    font-size: 32px;
+    color: #142943;
+    margin-bottom: 12px;
+}
+
+.appointments-heading p {
+    color: #64748b;
+}
+
+.appointment-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.appointment-card h2 {
+    color: #142943;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.appointment-card p {
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.appointment-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-confirmed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-completed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-no_show {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.cancel-appointment-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.cancel-appointment-btn:hover {
+    background: #b91c1c;
+}
+
+.cancel-appointment-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#appointmentsMessage {
+    margin-bottom: 20px;
+    color: #475569;
+}
+
+@media (max-width: 768px) {
+    .appointments-container {
+        margin: 25px auto;
+    }
+
+    .appointment-card {
+        padding: 20px;
+    }
+
+    .appointments-heading h1 {
+        font-size: 26px;
+    }
+}
