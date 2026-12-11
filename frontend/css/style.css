@@ -430,3 +430,103 @@ a:focus-visible {
     color: #dc2626;
     font-size: 14px;
 }
+/* Student Dashboard */
+
+.dashboard-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.dashboard-welcome {
+    background: linear-gradient(135deg, #142b49, #24589c);
+    color: white;
+    padding: 40px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card h2 {
+    color: #142b49;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dashboard-btn:hover {
+    background: #1d4ed8;
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 25px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
+    }
+}

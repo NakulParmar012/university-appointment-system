@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniAppointment | Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="student-dashboard.html" class="logo">
+            UniAppointment
+        </a>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="book-appointment.html">Book Appointment</a>
+            <a href="my-appointments.html">My Appointments</a>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <h1>Welcome, <span id="studentName">Student</span>!</h1>
+            <p>Manage your university appointments in one place.</p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>Book an Appointment</h2>
+                <p>
+                    Find lecturers, academic advisors and support
+                    staff. Choose an available time slot.
+                </p>
+                <a href="book-appointment.html" class="dashboard-btn">
+                    Book Now
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>My Appointments</h2>
+                <p>
+                    View your upcoming and previous appointments.
+                    Manage or cancel your bookings.
+                </p>
+                <a href="my-appointments.html" class="dashboard-btn">
+                    View Appointments
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>My Profile</h2>
+                <p><strong>Name:</strong> <span id="profileName"></span></p>
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <p><strong>Role:</strong> Student</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/student.js"></script>
+
+</body>
+</html>
