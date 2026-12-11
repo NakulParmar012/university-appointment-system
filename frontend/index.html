@@ -1,13 +1,115 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniAppointment | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">UniAppointment</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#services">Services</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="nav-button">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-label">University Support Services</span>
+
+            <h1>University Appointment<br>Booking System</h1>
+
+            <p>
+                Connect with lecturers, academic advisors and
+                university support staff in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary">
+                    Book an Appointment
+                </a>
+
+                <a href="register.html" class="btn btn-outline">
+                    Create an Account
+                </a>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <h2>Our Services</h2>
+
+            <p class="section-description">
+                Everything you need to manage your university appointments.
+            </p>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3>Book Appointments</h3>
+                    <p>
+                        Choose a member of staff and book an available
+                        appointment at a convenient time.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Manage Appointments</h3>
+                    <p>
+                        View your appointment history, check booking
+                        status and cancel appointments.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Academic Support</h3>
+                    <p>
+                        Connect with lecturers, academic advisors
+                        and university support teams.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+
+            <div class="service-grid">
+                <article class="step">
+                    <span class="step-number">1</span>
+                    <h3>Create an Account</h3>
+                    <p>Register or log in to your account.</p>
+                </article>
+
+                <article class="step">
+                    <span class="step-number">2</span>
+                    <h3>Choose a Member of Staff</h3>
+                    <p>Select your preferred staff member and time.</p>
+                </article>
+
+                <article class="step">
+                    <span class="step-number">3</span>
+                    <h3>Book Your Appointment</h3>
+                    <p>Submit your request and check its status.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UniAppointment. All rights reserved.</p>
+        <p>University Appointment Booking System</p>
+    </footer>
+
+</body>
 </html>
