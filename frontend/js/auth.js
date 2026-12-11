@@ -94,3 +94,60 @@ if (registerForm) {
     });
 
 }
+// Student and Staff Login
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("loginMessage");
+
+        message.style.color = "red";
+        message.textContent = "";
+
+        try {
+            const response = await fetch(
+                "http://localhost:5002/api/auth/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || result.status !== "success") {
+                message.textContent =
+                    result.message || "Login failed.";
+                return;
+            }
+
+            const user = result.user;
+
+            if (user.role === "student") {
+                sessionStorage.setItem("user", JSON.stringify(user));
+                window.location.href = "student-dashboard.html";
+
+            } else if (
+                ["lecturer", "academic_advisor", "support_staff"]
+                    .includes(user.role)
+            ) {
+                sessionStorage.setItem("user", JSON.stringify(user));
+                window.location.href = "staff-dashboard.html";
+
+            } else {
+                message.textContent = "Unsupported account role.";
+            }
+
+        } catch (error) {
+            message.textContent =
+                "Cannot connect to the server. Please try again.";
+        }
+    });
+}
