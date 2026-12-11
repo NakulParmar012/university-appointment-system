@@ -96,9 +96,21 @@ const loginUser = async (req, res) => {
         }
 
         const [users] = await pool.query(
-            'SELECT user_id, first_name, last_name, email, password_hash, role, is_active FROM users WHERE email = ?',
-             [email.trim().toLowerCase()]
-     );
+    `SELECT
+        u.user_id,
+        u.first_name,
+        u.last_name,
+        u.email,
+        u.password_hash,
+        u.role,
+        u.is_active,
+        sp.staff_id
+    FROM users u
+    LEFT JOIN staff_profiles sp
+        ON u.user_id = sp.user_id
+    WHERE u.email = ?`,
+    [email.trim().toLowerCase()]
+);
 
         if (users.length === 0) {
             return res.status(401).json({
@@ -132,8 +144,10 @@ const loginUser = async (req, res) => {
                 first_name: user.first_name,
                 last_name: user.last_name,
                 email: user.email,
-                role: user.role
-            }
+                role: user.role,
+                staff_id: user.staff_id
+                }
+            
         });
         
     } catch (error) {
